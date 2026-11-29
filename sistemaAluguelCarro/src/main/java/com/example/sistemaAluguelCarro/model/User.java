@@ -4,6 +4,8 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import com.example.sistemaAluguelCarro.model.enums.RoleEnum;
+
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +19,7 @@ public class User {
     @Id 
     private String id;
 
-    private String role;
+    private RoleEnum role;
 
     @Indexed (unique=true)
     @NonNull  

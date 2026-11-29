@@ -63,4 +63,11 @@ public class MongoConfig extends AbstractMongoClientConfiguration {
     protected Collection<String> getMappingBasePackages() {
         return List.of("com.example.sistemaAluguelCarro.model");
     }
+
+    @Override
+    protected boolean autoIndexCreation() {
+        return true;
+    }
+
+    
 }

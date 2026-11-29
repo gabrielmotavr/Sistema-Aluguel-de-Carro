@@ -1,16 +1,15 @@
 package com.example.sistemaAluguelCarro.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+
 import org.springframework.security.web.SecurityFilterChain;
+
+import com.example.sistemaAluguelCarro.model.enums.RoleEnum;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -18,8 +17,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Autowired
-    private UserConfig userConfig;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -40,18 +37,18 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login") // Especifica a URL da página de login
                         .permitAll()
-                        //.defaultSuccessUrl("/home", true) // Redireciona após o login com sucesso
+                        //defaultSuccessUrl("/home", true) // Redireciona após o login com sucesso
                         .successHandler((request, response, authentication) -> {
                             // Verifica se o usuário tem a role ADMIN
                             if (authentication.getAuthorities().stream()
-                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"))) {
+                                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals(RoleEnum.ADMIN.toString()))) {
                                 response.sendRedirect("/admin"); // Redireciona para /admin
                             } else {
                                 response.sendRedirect("/home"); // Redireciona para /home
                             }
                         })
                         .failureHandler((request, response, authentication) -> {
-                            response.sendRedirect("/error"); // Redireciona para /error em caso de falha
+                            response.sendRedirect("/login?error"); // Redireciona para /error em caso de falha
                         })
                 )
                 .logout(logout -> logout
@@ -61,22 +58,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    @Bean
-    public UserDetailsService userDetailsService() {
-        UserDetails user = User.builder()
-                .username(userConfig.getUserUsername())
-                .password(passwordEncoder().encode(userConfig.getUserPassword())) // Codificar a senha
-                .roles("USER")
-                .build();
-        UserDetails admin = User.builder()
-                .username(userConfig.getAdminUsername())
-                .password(passwordEncoder().encode(userConfig.getAdminPassword()))
-                .roles("ADMIN")
-                .build();
-
-        return new InMemoryUserDetailsManager(user,admin);
-    }
-
+   
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

@@ -24,7 +24,7 @@ public class MongoUserDetailsService implements UserDetailsService {
         return org.springframework.security.core.userdetails.User
                 .withUsername(u.getUsername())
                 .password(u.getPassword())   // já em BCrypt
-                .roles(u.getRole())          // ex.: "USER" ou "ADMIN"
+                .roles(u.getRole().toString())          // ex.: "USER" ou "ADMIN"
                 .build();
     }
 

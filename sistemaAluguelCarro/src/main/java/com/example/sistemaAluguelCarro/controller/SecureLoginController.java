@@ -52,13 +52,18 @@ public class SecureLoginController {
         // Aqui você pode adicionar lógica para salvar os dados do usuário, por exemplo:
         // userService.saveUser(new User(nome, email, cpf, rg, endereco, instituicao, senha));
         try{
-            service.registerUser(new User(username, email, password));
+            boolean cadastrou = service.registerUser(new User(username, email, password));
+            //System.out.println("Cadastrou?: "+ cadastrou);
+            if(cadastrou){
+                System.out.println("Registro: Redirecionado para a página de login.");
+                return "redirect:/login"; // Após o registro, redirecionar para a página de login
+            }else{
+                System.out.println("Erro ao registrar usuário");
+            }
         }catch(Exception e){
-
-        }
+            System.err.println("Erro geral ao registrar usuário: "+e);
+        }return"redirect: /register?error";
         // Redirecionar ou exibir uma mensagem de sucesso
-        System.out.println("Registro: Redirecionado para a página de login.");
-        return "redirect:/login"; // Após o registro, redirecionar para a página de login
     }
 
     @GetMapping("/recoverpassword")

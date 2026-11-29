@@ -5,6 +5,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.sistemaAluguelCarro.model.User;
+import com.example.sistemaAluguelCarro.model.enums.RoleEnum;
 import com.example.sistemaAluguelCarro.repository.UserRepository;
 
 @Service
@@ -32,18 +33,21 @@ public class UserService {
 
     }
 
-    public void registerUser(User user) {
+    public boolean registerUser(User user) {
         try {
             if(existUser(user)){
                 throw new Exception("Username já existente");
+                
             }else{
                 user.setPassword(encoder.encode(user.getPassword()));
+                user.setRole(RoleEnum.USER);
                 repo.save(user);
-                System.out.println("Usuário" + user.getUsername() + "registrado com sucesso!");
+                System.out.println("Usuário " + user.getUsername() + " registrado com sucesso!");
+                return true;
             }
         } catch (Exception e) {
             System.err.println("Erro geral ao registrar usuário: " + e);
-        }
+        }return false;
 
     }
 

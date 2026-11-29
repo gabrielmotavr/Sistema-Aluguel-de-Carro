@@ -106,3 +106,8 @@ body, html {
     color: #FF743C;
     margin-left: 5px;
 }
+
+.msg-erro{
+    color:red;
+    font-weight: bold;
+}
